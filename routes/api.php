@@ -23,9 +23,12 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::post('login',[LoginController::class,'login']);
 
-Route::post('/timelog/start', [SessionController::class, 'start']);
+Route::post('timelog/start', [SessionController::class, 'start']);
 Route::post('timelog/pause', [SessionController::class, 'pause']);
 Route::post('timelog/stop', [SessionController::class, 'stop']);
 
 Route::post('/screenshots', [ScreenshortsController::class, 'storeScreenshot']);
 Route::get('/getScreenshots', [ScreenshortsController::class, 'allScreenshorts']);
+Route::get('/getAllUserSessions', [SessionController::class, 'getAllUserSessions']);
+
+Route::post('timelog/check', [SessionController::class, 'check']);
